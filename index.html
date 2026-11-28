@@ -1,167 +1,133 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CARD CHECKER BR</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEX CHECKER</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: #080d19;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.box {
-    width: 100%;
-    max-width: 420px;
-    background: #151e30;
-    padding: 35px 25px;
-    border-radius: 22px;
-    box-shadow: 0 10px 40px #0005;
-}
-
-h1 {
-    text-align: center;
-    color: #329cff;
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    text-align: center;
-    color: #9ba9bd;
-    margin-bottom: 35px;
-}
-
-h2 {
-    margin-bottom: 25px;
-    text-align: center;
-}
-
-label {
-    display: block;
-    margin-bottom: 9px;
-    color: #cbd5e1;
-}
-
-input {
-    width: 100%;
-    padding: 16px;
-    margin-bottom: 20px;
-    border: 1px solid #34445e;
-    border-radius: 10px;
-    background: #202c42;
-    color: white;
-    font-size: 16px;
-}
-
-button {
-    width: 100%;
-    padding: 16px;
-    background: #2589ee;
-    border: none;
-    border-radius: 10px;
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button.secondary {
-    background: #26364e;
-    margin-top: 12px;
-}
-
-.links {
-    text-align: center;
-    margin-top: 23px;
-    color: #329cff;
-    font-size: 14px;
-}
-
-.links a {
-    color: #329cff;
-    text-decoration: none;
-}
-
-footer {
-    text-align: center;
-    color: #738198;
-    font-size: 12px;
-    margin-top: 30px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#fff;font-family:Arial,sans-serif}
+.container{max-width:440px;margin:65px auto;padding:25px}
+.card{background:#111b2d;border:1px solid #263550;border-radius:16px;padding:25px}
+h1{text-align:center;color:#39d9a0}
+p{text-align:center;color:#9eacc2}
+input,button{width:100%;padding:14px;margin-top:13px;border-radius:9px;border:1px solid #34445e}
+input{background:#0a1322;color:white}
+button{background:#39d9a0;color:#06130e;font-weight:bold;border:0;cursor:pointer}
+.secondary{background:#25344b;color:white}
+.hidden{display:none}
+.result{background:#0a1322;padding:15px;border-radius:10px;margin-top:15px}
 </style>
 </head>
-
 <body>
+<div class="container">
 
-<div class="box">
+<div class="card" id="auth">
+<h1>NEX CHECKER</h1>
+<p>Acesse sua conta</p>
 
-    <h1>CARD CHECKER BR</h1>
-    <p class="subtitle">Painel de acesso</p>
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="password" type="password" placeholder="Sua senha">
 
-    <h2>Entrar na conta</h2>
+<button onclick="login()">Entrar</button>
+<button class="secondary" onclick="register()">Criar conta</button>
+<p id="message"></p>
+</div>
 
-    <form id="loginForm">
+<div class="card hidden" id="dashboard">
+<h1>Painel principal</h1>
+<p id="userEmail"></p>
 
-        <label>E-mail</label>
-        <input
-            type="email"
-            id="email"
-            placeholder="Seu e-mail"
-            required
-        >
+<div class="result">
+<h3>Simulador de cartões</h3>
+<input id="testCard" placeholder="Digite um número fictício de teste">
+<button onclick="simulate()">Simular validação</button>
+<p id="result"></p>
+</div>
 
-        <label>Senha</label>
-        <input
-            type="password"
-            id="password"
-            placeholder="Sua senha"
-            required
-        >
-
-        <button type="submit">Entrar</button>
-
-        <button
-            type="button"
-            class="secondary"
-            onclick="alert('O cadastro será conectado ao sistema de autenticação na próxima etapa.')">
-            Criar conta
-        </button>
-
-    </form>
-
-    <div class="links">
-        <a href="#" onclick="alert('A recuperação será configurada com o sistema de autenticação.'); return false;">
-            Esqueci minha senha
-        </a>
-    </div>
-
-    <footer>
-        CARD CHECKER BR © 2026
-    </footer>
+<button class="secondary" onclick="logout()">Sair da conta</button>
+</div>
 
 </div>
 
 <script>
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+const SUPABASE_URL = "COLE_SUA_URL_AQUI";
+const SUPABASE_KEY = "COLE_SUA_CHAVE_PUBLICAVEL_AQUI";
 
-    alert("O sistema de autenticação ainda precisa ser conectado ao Supabase.");
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+async function login(){
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+
+const {data,error}=await db.auth.signInWithPassword({
+email,password
 });
-</script>
 
+if(error){
+message.innerText=error.message;
+return;
+}
+showDashboard(data.user);
+}
+
+async function register(){
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+
+if(password.length<6){
+message.innerText="A senha precisa ter pelo menos 6 caracteres.";
+return;
+}
+
+const {data,error}=await db.auth.signUp({
+email,password
+});
+
+if(error){
+message.innerText=error.message;
+return;
+}
+
+message.innerText="Cadastro realizado! Verifique seu e-mail para confirmar a conta.";
+}
+
+function showDashboard(user){
+auth.classList.add("hidden");
+dashboard.classList.remove("hidden");
+userEmail.innerText=user.email;
+}
+
+async function logout(){
+await db.auth.signOut();
+dashboard.classList.add("hidden");
+auth.classList.remove("hidden");
+}
+
+function simulate(){
+const value=document.getElementById("testCard").value.trim();
+
+if(!/^[0-9]{12,19}$/.test(value)){
+document.getElementById("result").innerText="Insira um número fictício de teste válido.";
+return;
+}
+
+document.getElementById("result").innerText=
+"SIMULAÇÃO: dado recebido. Nenhuma transação ou consulta bancária foi realizada.";
+}
+
+async function checkSession(){
+const {data}=await db.auth.getSession();
+if(data.session)showDashboard(data.session.user);
+}
+
+checkSession();
+</script>
 </body>
 </html>
+```
