@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CARD CHECKER BR</title>
 
 <style>
@@ -13,102 +13,155 @@
 }
 
 body {
-    background: #090d18;
+    background: #080d19;
     color: white;
     font-family: Arial, sans-serif;
-    padding: 25px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
-header {
+.box {
+    width: 100%;
+    max-width: 420px;
+    background: #151e30;
+    padding: 35px 25px;
+    border-radius: 22px;
+    box-shadow: 0 10px 40px #0005;
+}
+
+h1 {
     text-align: center;
-    padding: 30px 0;
+    color: #329cff;
+    font-size: 27px;
+    margin-bottom: 10px;
 }
 
-header h1 {
-    color: #36a2ff;
-    font-size: 28px;
-}
-
-header p {
-    color: #929bad;
-    margin-top: 10px;
-}
-
-.container {
-    max-width: 450px;
-    margin: 30px auto;
-    background: #151d2e;
-    padding: 25px;
-    border-radius: 18px;
+.subtitle {
+    text-align: center;
+    color: #9ba9bd;
+    margin-bottom: 35px;
 }
 
 h2 {
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    text-align: center;
 }
 
-.info {
+label {
+    display: block;
+    margin-bottom: 9px;
+    color: #cbd5e1;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #34445e;
+    border-radius: 10px;
     background: #202c42;
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-}
-
-.info strong {
-    color: #36a2ff;
-    font-size: 28px;
+    color: white;
+    font-size: 16px;
 }
 
 button {
     width: 100%;
     padding: 16px;
+    background: #2589ee;
     border: none;
     border-radius: 10px;
-    background: #2589ee;
     color: white;
     font-size: 17px;
     font-weight: bold;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #26364e;
+    margin-top: 12px;
+}
+
+.links {
+    text-align: center;
+    margin-top: 23px;
+    color: #329cff;
+    font-size: 14px;
+}
+
+.links a {
+    color: #329cff;
+    text-decoration: none;
 }
 
 footer {
     text-align: center;
-    color: #778397;
-    margin-top: 30px;
+    color: #738198;
     font-size: 12px;
+    margin-top: 30px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<div class="box">
+
     <h1>CARD CHECKER BR</h1>
-    <p>Painel de pagamentos</p>
-</header>
+    <p class="subtitle">Painel de acesso</p>
 
-<div class="container">
+    <h2>Entrar na conta</h2>
 
-    <h2>Área de pagamentos</h2>
+    <form id="loginForm">
 
-    <div class="info">
-        <p>Valor da transação</p>
-        <br>
-        <strong>R$ 2,00</strong>
+        <label>E-mail</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Seu e-mail"
+            required
+        >
+
+        <label>Senha</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Sua senha"
+            required
+        >
+
+        <button type="submit">Entrar</button>
+
+        <button
+            type="button"
+            class="secondary"
+            onclick="alert('O cadastro será conectado ao sistema de autenticação na próxima etapa.')">
+            Criar conta
+        </button>
+
+    </form>
+
+    <div class="links">
+        <a href="#" onclick="alert('A recuperação será configurada com o sistema de autenticação.'); return false;">
+            Esqueci minha senha
+        </a>
     </div>
 
-    <p style="color:#aab4c5;margin-bottom:20px">
-        Os pagamentos são realizados em ambiente seguro,
-        através de um gateway autorizado.
-    </p>
-
-    <button onclick="alert('Integração de pagamento será configurada na próxima etapa.')">
-        Continuar
-    </button>
+    <footer>
+        CARD CHECKER BR © 2026
+    </footer>
 
 </div>
 
-<footer>
-    CARD CHECKER BR © 2026
-</footer>
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("O sistema de autenticação ainda precisa ser conectado ao Supabase.");
+});
+</script>
 
 </body>
 </html>
